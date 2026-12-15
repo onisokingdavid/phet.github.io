@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>Lycium Elite Learning Hub</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+:root {
+  --bg:#0b1225;
+  --panel:#151f39;
+  --panel2:#1c2947;
+  --text:#f4f7ff;
+  --muted:#aab6d0;
+  --blue:#557cff;
+  --cyan:#35d6dc;
+  --green:#36d399;
+  --gold:#ffcb69;
+  --border:#30405f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+  outline:3px solid var(--cyan);outline-offset:2px
+}
+.app{min-height:100vh}
+header{
+  background:#111c35;padding:15px 20px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:43px;height:43px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#557cff,#35d6dc);
+  font-size:23px;font-weight:bold;
+}
+.brand h1{font-size:18px;margin:0}
+.brand small{color:var(--cyan)}
+.header-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{
+  background:var(--panel2);padding:9px 13px;
+  border-radius:20px;font-size:13px;
+}
+.layout{display:flex;min-height:calc(100vh - 74px)}
+aside{
+  width:230px;flex-shrink:0;padding:17px;
+  background:#101a31;border-right:1px solid var(--border);
+}
+.nav-btn{
+  display:block;width:100%;text-align:left;
+  padding:13px;margin:5px 0;border:0;border-radius:10px;
+  background:transparent;color:var(--muted);
+}
+.nav-btn:hover,.nav-btn.active{
+  color:white;background:var(--panel2)
+}
+main{padding:22px;width:100%;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{margin:0 0 9px;font-size:25px}
+h3{margin:0 0 12px}
+p{line-height:1.55}
+.muted{color:var(--muted)}
+.hero{
+  background:linear-gradient(120deg,#243f79,#183b50);
+  border:1px solid #43628e;border-radius:18px;
+  padding:24px;margin-bottom:20px;
+}
+.hero h2{font-size:27px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+  gap:14px;margin-top:16px;
+}
+.card{
+  padding:17px;background:var(--panel);
+  border:1px solid var(--border);border-radius:15px;
+}
+.card:hover{border-color:var(--cyan)}
+.platform-icon{font-size:30px;margin-bottom:10px}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:var(--muted);min-height:40px}
+.btn{
+  border:0;border-radius:9px;padding:11px 15px;
+  background:var(--blue);color:white;font-weight:bold;
+  min-height:42px;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.green{background:#168c69}
+.btn.gold{background:#a87925}
+.btn.danger{background:#a43c4b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.search{
+  width:100%;padding:13px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--border);
+  color:white;margin:12px 0;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;margin:15px 0;
+}
+.stat{
+  padding:16px;border-radius:13px;background:var(--panel);
+  border:1px solid var(--border)
+}
+.stat strong{font-size:24px;display:block;color:var(--cyan)}
+.stat small{color:var(--muted)}
+.progress{
+  height:9px;border-radius:10px;background:#303c57;overflow:hidden;
+}
+.progress div{height:100%;background:var(--green);width:0%}
+#scene{
+  width:100%;height:360px;border-radius:15px;
+  background:#080e20;overflow:hidden;position:relative;
+  border:1px solid var(--border);
+}
+#scene canvas{display:block;width:100%;height:100%}
+#sceneMessage{
+  position:absolute;left:12px;top:12px;
+  background:#101a31cc;padding:9px;border-radius:8px;
+  font-size:12px;pointer-events:none;
+}
+.quiz-option{
+  display:block;width:100%;text-align:left;
+  padding:13px;margin:8px 0;border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--panel2);color:white;
+}
+.quiz-option:hover{border-color:var(--cyan)}
+.quiz-option:disabled{opacity:1;cursor:default}
+#feedback{margin-top:13px;font-weight:bold}
+.chat{
+  height:270px;overflow:auto;background:#0d172c;
+  padding:13px;border-radius:12px;margin-bottom:12px;
+}
+.message{
+  padding:10px;margin:7px 0;border-radius:10px;
+  background:var(--panel2);max-width:90%;
+}
+.message.user{margin-left:auto;background:#294b86}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1;min-width:0}
+footer{
+  padding:20px;text-align:center;color:var(--muted);
+  font-size:12px;border-top:1px solid var(--border);
+}
+.mobile-nav{display:none}
+@media(max-width:760px){
+  .layout{display:block}
+  aside{display:none}
+  main{padding:15px 12px 90px}
+  header{padding:12px}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    z-index:5;background:#111c35;
+    overflow-x:auto;border-top:1px solid var(--border);
+  }
+  .mobile-nav button{
+    flex:1;min-width:72px;padding:12px 5px;
+    color:white;background:transparent;border:0;font-size:11px;
+  }
+  #scene{height:300px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">L</div>
+    <div>
+      <h1>LYCIUM ELITE</h1>
+      <small>LEARNING HUB</small>
+    </div>
+  </div>
+  <div class="header-info">
+    <div class="pill">⭐ <span id="headerXP">0</span> XP</div>
+    <div class="pill">🏆 Level <span id="headerLevel">1</span></div>
+    <div class="pill" id="studentName">Student</div>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+  <button class="nav-btn active" data-page="home">🏠 Dashboard</button>
+  <button class="nav-btn" data-page="platforms">🌐 Learning platforms</button>
+  <button class="nav-btn" data-page="centres">🏫 Learning centres</button>
+  <button class="nav-btn" data-page="laboratory">🧪 3D Laboratory</button>
+  <button class="nav-btn" data-page="quiz">📝 Quiz centre</button>
+  <button class="nav-btn" data-page="teacher">🤖 AI teacher</button>
+  <button class="nav-btn" data-page="missions">🎯 Missions</button>
+  <button class="nav-btn" data-page="profile">👤 Student profile</button>
+  <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="home">
+  <div class="hero">
+    <h2>Welcome to Lycium Elite Learning Hub! 🚀</h2>
+    <p>Discover science, mathematics, robotics, coding, engineering and interactive learning.</p>
+    <div class="actions">
+      <button class="btn green" onclick="showPage('platforms')">Explore learning</button>
+      <button class="btn secondary" onclick="showPage('laboratory')">Enter 3D laboratory</button>
+    </div>
+  </div>
+
+  <h3>Learning dashboard</h3>
+  <div class="stats">
+    <div class="stat"><strong id="dashXP">0</strong><small>Total XP</small></div>
+    <div class="stat"><strong id="dashLevel">1</strong><small>Level</small></div>
+    <div class="stat"><strong id="dashQuizzes">0</strong><small>Quizzes completed</small></div>
+    <div class="stat"><strong id="dashVisits">0</strong><small>Platform visits</small></div>
+  </div>
+
+  <div class="card">
+    <h3>🏆 Progress to next level</h3>
+    <div class="progress"><div id="levelProgress"></div></div>
+    <p class="muted" id="levelText">0 / 100 XP</p>
+  </div>
+
+  <h3 style="margin-top:25px">Featured learning activities</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="platform-icon">⚛️</div>
+      <h3>Explore the atom</h3>
+      <p>Discover the structure of atoms in an interactive laboratory.</p>
+      <button class="btn" onclick="showPage('laboratory')">Start exploring</button>
+    </div>
+    <div class="card">
+      <div class="platform-icon">🧠</div>
+      <h3>Test your knowledge</h3>
+      <p>Answer science, biology and mathematics questions.</p>
+      <button class="btn" onclick="startQuiz()">Start quiz</button>
+    </div>
+    <div class="card">
+      <div class="platform-icon">🎯</div>
+      <h3>Daily mission</h3>
+      <p>Complete a learning challenge and earn experience points.</p>
+      <button class="btn" onclick="showPage('missions')">View missions</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:25px">Recently visited</h3>
+  <div id="recentList" class="card muted">No visits yet.</div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="page" id="platforms">
+  <h2>13 Educational Platforms</h2>
+  <p class="muted">Your gateway to educational tools around the world.</p>
+  <input id="platformSearch" class="search" placeholder="Search platforms or subjects..." aria-label="Search platforms">
+  <div id="platformGrid" class="grid"></div>
+</section>
+
+<!-- CENTRES -->
+<section class="page" id="centres">
+  <h2>Learning Centres</h2>
+  <p class="muted">Explore different areas of knowledge.</p>
+  <div class="grid" id="centreGrid"></div>
+</section>
+
+<!-- 3D LAB -->
+<section class="page" id="laboratory">
+  <h2>Interactive 3D Science Laboratory</h2>
+  <p class="muted">Explore a model atom. Rotate the scene, zoom and select particles.</p>
+
+  <div id="scene">
+    <div id="sceneMessage">Loading 3D laboratory...</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="resetCamera()">Reset view</button>
+    <button class="btn secondary" onclick="toggleRotation()">Pause / resume rotation</button>
+    <button class="btn secondary" onclick="speak('An atom contains a central nucleus made of protons and neutrons. Electrons occupy regions around the nucleus.')">🔊 Explain atom</button>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3 id="particleTitle">Explore the atom</h3>
+    <p id="particleInfo">Select a particle in the 3D model to learn about it.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🔴 Proton</h3>
+      <p>Has a positive electric charge and is found in the nucleus.</p>
+    </div>
+    <div class="card">
+      <h3>🔵 Neutron</h3>
+      <p>Has no electric charge and is found in the nucleus.</p>
+    </div>
+    <div class="card">
+      <h3>🟢 Electron</h3>
+      <p>Has a negative electric charge and occupies regions around the nucleus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <h2>Interactive Quiz Centre</h2>
+  <p class="muted">Choose a difficulty and test what you know.</p>
+  <div class="actions">
+    <button class="btn" onclick="startQuiz('Beginner')">Beginner</button>
+    <button class="btn gold" onclick="startQuiz('Intermediate')">Intermediate</button>
+    <button class="btn danger" onclick="startQuiz('Advanced')">Advanced</button>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div id="quizArea">
+      <h3>Ready to learn?</h3>
+      <p>Select a difficulty to start your quiz.</p>
+    </div>
+    <div id="feedback" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- AI TEACHER -->
+<section class="page" id="teacher">
+  <h2>🤖 Lycium AI Teacher</h2>
+  <p class="muted">Ask educational questions and explore simple explanations. This version uses a built-in demonstration teacher, not a connected AI service.</p>
+  <div class="card">
+    <div class="chat" id="chat">
+      <div class="message">Hello! Welcome to Lycium Learning Hub. What would you like to learn today?</div>
+    </div>
+    <div class="chat-row">
+      <input id="teacherInput" placeholder="Ask an educational question..." aria-label="Ask the teacher">
+      <button class="btn" onclick="askTeacher()">Ask</button>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" onclick="speak(document.getElementById('chat').lastElementChild.textContent)">🔊 Read last answer</button>
+      <button class="btn secondary" onclick="document.getElementById('teacherInput').value='Explain photosynthesis'">Example question</button>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section class="page" id="missions">
+  <h2>🎯 Learning Missions</h2>
+  <p class="muted">Complete activities to earn XP and achievements.</p>
+  <div id="missionGrid" class="grid"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <h2>Student Profile</h2>
+  <div class="card">
+    <label for="nameInput">Student name</label>
+    <input class="search" id="nameInput" placeholder="Enter your name">
+    <button class="btn" onclick="saveName()">Save profile</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
+    <div class="stat"><strong id="profileLevel">1</strong><small>Level</small></div>
+    <div class="stat"><strong id="profileQuiz">0</strong><small>Completed quizzes</small></div>
+  </div>
+  <div class="card">
+    <h3>⭐ Favourite platforms</h3>
+    <div id="favourites">No favourites saved.</div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <h2>Settings</h2>
+  <div class="card">
+    <h3>Student preferences</h3>
+    <p>Manage your local learning data.</p>
+    <button class="btn secondary" onclick="exportProgress()">Export progress</button>
+    <button class="btn danger" onclick="resetProgress()">Reset learning progress</button>
+    <p class="muted">Progress is stored on this device. It is not automatically synchronised between devices.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="mobile-nav">
+  <button onclick="showPage('home')">🏠<br>Home</button>
+  <button onclick="showPage('platforms')">🌐<br>Platforms</button>
+  <button onclick="showPage('laboratory')">🧪<br>Lab</button>
+  <button onclick="showPage('quiz')">📝<br>Quiz</button>
+  <button onclick="showPage('profile')">👤<br>Profile</button>
+</div>
+
+<footer>
+  LYCIUM ELITE LEARNING HUB · Version 1.0 · Learn, Explore, Discover.
+</footer>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+/* -------------------------------
+   STUDENT DATA AND SAVING
+-------------------------------- */
+
+const defaultData = {
+  name:"Student",
+  xp:0,
+  quizzes:0,
+  visits:0,
+  recent:[],
+  favourites:[],
+  missions:[],
+  completed:[],
+};
+
+let data;
+try {
+  data = {...defaultData,...JSON.parse(localStorage.getItem("lyciumData")||"{}")};
+} catch {
+  data = {...defaultData};
+}
+
+function save(){
+  localStorage.setItem("lyciumData",JSON.stringify(data));
+  updateDashboard();
+}
+
+function level(){
+  return Math.floor(data.xp/100)+1;
+}
+
+function earnXP(amount){
+  const oldLevel=level();
+  data.xp+=amount;
+  save();
+  if(level()>oldLevel) alert("🎉 Congratulations! You reached level "+level()+"!");
+}
+
+window.updateDashboard=function(){
+  document.getElementById("headerXP").textContent=data.xp;
+  document.getElementById("headerLevel").textContent=level();
+  document.getElementById("studentName").textContent=data.name;
+  document.getElementById("dashXP").textContent=data.xp;
+  document.getElementById("dashLevel").textContent=level();
+  document.getElementById("dashQuizzes").textContent=data.quizzes;
+  document.getElementById("dashVisits").textContent=data.visits;
+  document.getElementById("profileXP").textContent=data.xp;
+  document.getElementById("profileLevel").textContent=level();
+  document.getElementById("profileQuiz").textContent=data.quizzes;
+
+  document.getElementById("levelProgress").style.width=(data.xp%100)+"%";
+  document.getElementById("levelText").textContent=(data.xp%100)+" / 100 XP";
+
+  document.getElementById("recentList").innerHTML=
+    data.recent.length ? data.recent.slice(0,5).map(x=>"• "+escapeHTML(x)).join("<br>"):"No visits yet.";
+
+  document.getElementById("favourites").innerHTML=
+    data.favourites.length ? data.favourites.map(x=>escapeHTML(x)+" ").join(" · "):"No favourites saved.";
+};
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+/* -------------------------------
+   NAVIGATION
+-------------------------------- */
+
+window.showPage=function(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+
+  if(id==="laboratory") setTimeout(resizeScene,100);
+};
+
+document.querySelectorAll(".nav-btn").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+/* -------------------------------
+   THIRTEEN PLATFORMS
+-------------------------------- */
+
+const platforms=[
+ ["Labster","🧪","Virtual science laboratories","Science","https://www.labster.com/"],
+ ["PhET","⚡","Interactive physics simulations","Physics","https://phet.colorado.edu/"],
+ ["BioDigital","🫀","Explore human anatomy in 3D","Biology","https://www.biodigital.com/"],
+ ["GeoGebra","📐","Mathematics, geometry and graphs","Mathematics","https://www.geogebra.org/"],
+ ["VEXcode VR","🤖","Virtual robotics and coding","Robotics","https://vr.vex.com/"],
+ ["ChemCollective","⚗️","Virtual chemistry experiments","Chemistry","https://chemcollective.org/vlabs"],
+ ["ABCya","🎮","Educational games","Games","https://www.abcya.com/"],
+ ["Kahoot!","📝","Interactive quizzes","Quizzes","https://kahoot.com/"],
+ ["Scratch","💻","Create coding games and animations","Coding","https://scratch.mit.edu/"],
+ ["NASA Eyes","🪐","Explore space and planets","Astronomy","https://eyes.nasa.gov/"],
+ ["Tinkercad","🏗️","3D design and electronics","Engineering","https://www.tinkercad.com/"],
+ ["Khan Academy","📚","Digital lessons and classrooms","Education","https://www.khanacademy.org/"],
+ ["Smithsonian 3D","🏛️","Explore museum collections","Museum","https://3d.si.edu/"]
+];
+
+function renderPlatforms(filter=""){
+ const grid=document.getElementById("platformGrid");
+ grid.innerHTML="";
+ platforms.filter(p=>p.join(" ").toLowerCase().includes(filter.toLowerCase())).forEach(p=>{
+  const fav=data.favourites.includes(p[0]);
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <div class="platform-icon">${p[1]}</div>
+   <h3>${escapeHTML(p[0])}</h3>
+   <p>${escapeHTML(p[2])}</p>
+   <small class="muted">${escapeHTML(p[3])}</small>
+   <div class="actions">
+    <button class="btn open-platform">Open</button>
+    <button class="btn secondary favourite">${fav?"★ Saved":"☆ Save"}</button>
+   </div>`;
+  card.querySelector(".open-platform").onclick=()=>openPlatform(p);
+  card.querySelector(".favourite").onclick=()=>toggleFavourite(p[0]);
+  grid.appendChild(card);
+ });
+}
+
+function openPlatform(p){
+ data.visits++;
+ data.recent=[p[0],...data.recent.filter(x=>x!==p[0])].slice(0,10);
+ save();
+ window.open(p[4],"_blank","noopener,noreferrer");
+}
+
+function toggleFavourite(name){
+ if(data.favourites.includes(name)){
+  data.favourites=data.favourites.filter(x=>x!==name);
+ }else{
+  data.favourites.push(name);
+  earnXP(2);
+ }
+ save();
+ renderPlatforms(document.getElementById("platformSearch").value);
+}
+
+document.getElementById("platformSearch").addEventListener("input",e=>renderPlatforms(e.target.value));
+
+/* -------------------------------
+   LEARNING CENTRES
+-------------------------------- */
+
+const centres=[
+ ["Science and Virtual Laboratory","🧪","Explore scientific experiments.","platforms"],
+ ["Physics Experiment Centre","⚡","Study energy, forces and motion.","platforms"],
+ ["Chemistry Laboratory","⚗️","Explore chemical concepts.","platforms"],
+ ["Biology and Human Anatomy","🫀","Learn about living organisms and body systems.","laboratory"],
+ ["Mathematics and Geometry","📐","Explore numbers, shapes and graphs.","platforms"],
+ ["Robotics and AI","🤖","Discover robots and programming.","platforms"],
+ ["Computer Programming","💻","Learn coding and computational thinking.","platforms"],
+ ["Engineering and 3D Design","🏗️","Create and explore designs.","platforms"],
+ ["Space and Astronomy","🪐","Discover planets and the universe.","platforms"],
+ ["Educational Games","🎮","Learn through games.","platforms"],
+ ["Examination and Quiz Centre","📝","Test your knowledge.","quiz"],
+ ["Digital Classroom","📚","Explore lessons and tutorials.","platforms"],
+ ["Virtual Museum and Research","🏛️","Explore historical and scientific collections.","platforms"]
+];
+
+document.getElementById("centreGrid").innerHTML=centres.map(c=>`
+ <div class="card">
+  <div class="platform-icon">${c[1]}</div>
+  <h3>${c[0]}</h3>
+  <p>${c[2]}</p>
+  <button class="btn" onclick="showPage('${c[3]}')">Enter centre</button>
+ </div>`).join("");
+
+/* -------------------------------
+   QUIZ SYSTEM
+-------------------------------- */
+
+const questions={
+ Beginner:[
+  ["Which planet is known as the Red Planet?",["Mars","Venus","Earth","Jupiter"],0,"Mars is called the Red Planet because of iron-rich dust on its surface."],
+  ["Which organ pumps blood around the body?",["Lungs","Heart","Brain","Kidney"],1,"The heart pumps blood around the body."],
+  ["What is 5 + 3?",["6","7","8","9"],2,"5 + 3 = 8."],
+  ["Which gas do plants absorb during photosynthesis?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],1,"Plants absorb carbon dioxide during photosynthesis."]
+ ],
+ Intermediate:[
+  ["What is the chemical symbol for water?",["CO2","O2","H2O","NaCl"],2,"Water has the chemical formula H2O."],
+  ["What is the powerhouse of the cell?",["Nucleus","Mitochondrion","Ribosome","Cell wall"],1,"Mitochondria help release usable energy in cells."],
+  ["What force pulls objects toward Earth?",["Friction","Magnetism","Gravity","Electricity"],2,"Gravity attracts objects toward one another."],
+  ["What is 12 × 8?",["86","92","96","108"],2,"12 × 8 = 96."]
+ ],
+ Advanced:[
+  ["What is the SI unit of electric current?",["Volt","Ampere","Ohm","Watt"],1,"The ampere is the SI unit of electric current."],
+  ["What is the approximate atomic number of carbon?",["4","6","8","12"],1,"Carbon has atomic number 6."],
+  ["Which process produces gametes?",["Mitosis","Meiosis","Diffusion","Respiration"],1,"Meiosis produces cells with half the usual chromosome number."],
+  ["What is the derivative of x²?",["x","2x","x³","2"],1,"Using the power rule, the derivative of x² is 2x."]
+ ]
+};
+
+let quizSet=[],quizIndex=0,quizScore=0,quizLocked=false;
+
+window.startQuiz=function(difficulty="Beginner"){
+ showPage("quiz");
+ quizSet=questions[difficulty];
+ quizIndex=0;
+ quizScore=0;
+ quizLocked=false;
+ renderQuestion(difficulty);
+};
+
+function renderQuestion(difficulty){
+ const area=document.getElementById("quizArea");
+ const feedback=document.getElementById("feedback");
+ feedback.textContent="";
+
+ if(quizIndex>=quizSet.length){
+  const earned=quizScore*10;
+  data.quizzes++;
+  earnXP(earned);
+  save();
+  area.innerHTML=`
+   <h3>🎉 Quiz completed!</h3>
+   <p>Your score: ${quizScore} / ${quizSet.length}</p>
+   <p>You earned ${earned} XP.</p>
+   <button class="btn" onclick="startQuiz('${difficulty}')">Play again</button>`;
+  return;
+ }
+
+ const q=quizSet[quizIndex];
+ quizLocked=false;
+ area.innerHTML=`
+  <small class="muted">${difficulty} · Question ${quizIndex+1} of ${quizSet.length}</small>
+  <h3 style="margin-top:15px">${q[0]}</h3>
+  <div id="options"></div>
+  <button class="btn" id="nextQuestion" disabled>Next question</button>`;
+
+ const options=document.getElementById("options");
+ q[1].forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="quiz-option";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.onclick=()=>{
+   if(quizLocked)return;
+   quizLocked=true;
+   const correct=i===q[2];
+   if(correct){
+    quizScore++;
+    document.getElementById("feedback").textContent="✅ Correct! "+q[3];
+   }else{
+    document.getElementById("feedback").textContent="❌ Not quite. "+q[3];
+   }
+   [...options.children].forEach((el,j)=>{
+    el.disabled=true;
+    if(j===q[2])el.style.borderColor="#36d399";
+   });
+   document.getElementById("nextQuestion").disabled=false;
+  };
+  options.appendChild(b);
+ });
+
+ document.getElementById("nextQuestion").onclick=()=>{
+  if(!quizLocked)return;
+  quizIndex++;
+  renderQuestion(difficulty);
+ };
+}
+
+/* -------------------------------
+   MISSIONS
+-------------------------------- */
+
+const missions=[
+ ["Explore a learning platform","Open one of the 13 learning platforms.",10],
+ ["Visit the 3D laboratory","Explore the interactive atom model.",15],
+ ["Complete a quiz","Answer a complete set of quiz questions.",20],
+ ["Meet your AI teacher","Ask an educational question.",10],
+ ["Save a favourite","Save a platform to your favourites.",5]
+];
+
+function renderMissions(){
+ const grid=document.getElementById("missionGrid");
+ grid.innerHTML="";
+ missions.forEach((m,i)=>{
+  const done=data.missions.includes(i);
+  const c=document.createElement("div");
+  c.className="card";
+  c.innerHTML=`
+   <div class="platform-icon">🎯</div>
+   <h3>${m[0]}</h3>
+   <p>${m[1]}</p>
+   <p>Reward: ${m[2]} XP</p>
+   <button class="btn ${done?"secondary":"green"}" ${done?"disabled":""}>
+    ${done?"Completed ✓":"Claim mission"}
+   </button>`;
+  c.querySelector("button").onclick=()=>{
+   if(data.missions.includes(i))return;
+   data.missions.push(i);
+   earnXP(m[2]);
+   renderMissions();
+  };
+  grid.appendChild(c);
+ });
+}
+
+/* -------------------------------
+   AI TEACHER DEMONSTRATION
+-------------------------------- */
+
+window.askTeacher=function(){
+ const input=document.getElementById("teacherInput");
+ const question=input.value.trim();
+ if(!question)return;
+
+ addMessage(question,"user");
+ input.value="";
+
+ const q=question.toLowerCase();
+ let answer="That is an interesting question! Try exploring the learning platforms and laboratory for more information.";
+
+ if(q.includes("atom")){
+  answer="An atom is a tiny unit of matter. It contains a nucleus with protons and neutrons, with electrons occupying regions around the nucleus.";
+ }else if(q.includes("photosynthesis")||q.includes("plant")){
+  answer="Photosynthesis is the process plants use to make food. They use light energy, water and carbon dioxide to produce glucose and oxygen.";
+ }else if(q.includes("heart")||q.includes("blood")){
+  answer="The heart is a muscular organ that pumps blood through the circulatory system. Blood carries oxygen and nutrients around the body.";
+ }else if(q.includes("gravity")){
+  answer="Gravity is an attractive force between objects that have mass. Earth's gravity helps keep us and other objects near its surface.";
+ }else if(q.includes("math")||q.includes("addition")){
+  answer="Mathematics helps us understand numbers, patterns and shapes. Addition combines quantities. For example, 4 + 3 = 7.";
+ }else if(q.includes("space")||q.includes("planet")){
+  answer="Our solar system contains the Sun, eight planets, moons and many smaller objects. Earth is the third planet from the Sun.";
+ }else if(q.includes("help")){
+  answer="You can ask me about atoms, plants, the heart, gravity, mathematics or space. This is a sample teacher with a limited set of built-in explanations.";
+ }
+
+ addMessage(answer,"bot");
+ earnXP(2);
+ completeMission(3);
+};
+
+function addMessage(text,type){
+ const el=document.createElement("div");
+ el.className="message "+(type==="user"?"user":"");
+ el.textContent=text;
+ const chat=document.getElementById("chat");
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function completeMission(i){
+ if(!data.missions.includes(i)){
+  data.missions.push(i);
+  const reward=missions[i][2];
+  earnXP(reward);
+  renderMissions();
+ }
+}
+
+/* -------------------------------
+   SPEECH
+-------------------------------- */
+
+window.speak=function(text){
+ if(!("speechSynthesis" in window)){
+  alert("Speech is not supported in this browser.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.rate=0.9;
+ speechSynthesis.speak(utterance);
+};
+
+/* -------------------------------
+   STUDENT PROFILE AND SETTINGS
+-------------------------------- */
+
+window.saveName=function(){
+ const name=document.getElementById("nameInput").value.trim();
+ if(!name)return alert("Please enter a student name.");
+ data.name=name.slice(0,40);
+ save();
+ alert("Student profile saved.");
+};
+
+window.exportProgress=function(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="lycium-learning-progress.json";
+ a.click();
+ URL.revokeObjectURL(url);
+};
+
+window.resetProgress=function(){
+ if(!confirm("Reset all local learning progress?"))return;
+ data={...defaultData};
+ save();
+ renderPlatforms();
+ renderMissions();
+ alert("Local progress has been reset.");
+};
+
+/* -------------------------------
+   THREE.JS INTERACTIVE ATOM
+-------------------------------- */
+
+let scene,camera,renderer,controls,atomGroup;
+let rotating=true;
+let raycaster=new THREE.Raycaster();
+let pointer=new THREE.Vector2();
+let interactiveObjects=[];
+let animationFrame;
+
+function init3D(){
+ const container=document.getElementById("scene");
+ if(!container)return;
+
+ try{
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x080e20);
+
+  camera=new THREE.PerspectiveCamera(
+   50,container.clientWidth/container.clientHeight,0.1,100
+  );
+  camera.position.set(0,2,8);
+
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(container.clientWidth,container.clientHeight);
+  container.appendChild(renderer.domElement);
+
+  controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;
+  controls.minDistance=4;
+  controls.maxDistance=15;
+
+  scene.add(new THREE.AmbientLight(0xffffff,1.5));
+  const light=new THREE.PointLight(0xffffff,2);
+  light.position.set(4,5,6);
+  scene.add(light);
+
+  atomGroup=new THREE.Group();
+  scene.add(atomGroup);
+
+  // Nucleus particles
+  const protonMat=new THREE.MeshStandardMaterial({color:0xff4444});
+  const neutronMat=new THREE.MeshStandardMaterial({color:0x4287ff});
+
+  function sphere(x,y,z,color,info){
+   const mesh=new THREE.Mesh(
+    new THREE.SphereGeometry(0.32,24,24),color
+   );
+   mesh.position.set(x,y,z);
+   mesh.userData=info;
+   atomGroup.add(mesh);
+   interactiveObjects.push(mesh);
+  }
+
+  sphere(-0.25,0,0,protonMat,{
+   title:"Proton",
+   info:"A proton is a positively charged particle found in the nucleus of an atom."
+  });
+  sphere(0.25,0.15,0,neutronMat,{
+   title:"Neutron",
+   info:"A neutron has no electric charge. Neutrons are found in the nucleus."
+  });
+  sphere(0,0.3,0.35,protonMat,{
+   title:"Proton",
+   info:"Protons contribute to the positive charge of the nucleus."
+  });
+  sphere(0,-0.3,-0.3,neutronMat,{
+   title:"Neutron",
+   info:"Neutrons contribute to the mass of the nucleus."
+  });
+
+  // Electron orbits
+  const orbitMaterial=new THREE.MeshBasicMaterial({
+   color:0x35d6dc,transparent:true,opacity:0.55
+  });
+
+  for(let i=0;i<3;i++){
+   const orbit=new THREE.Mesh(
+    new THREE.TorusGeometry(2.3,0.012,8,100),
+    orbitMaterial
+   );
+   orbit.rotation.x=Math.PI/2;
+   orbit.rotation.y=i*Math.PI/3;
+   atomGroup.add(orbit);
+
+   const electron=new THREE.Mesh(
+    new THREE.SphereGeometry(0.15,20,20),
+    new THREE.MeshStandardMaterial({color:0x36d399,emissive:0x126b50})
+   );
+   electron.userData={
+    title:"Electron",
+    info:"An electron is a negatively charged subatomic particle. It occupies regions around the nucleus."
+   };
+   electron.userData.orbit=i;
+   electron.userData.angle=i*2;
+   atomGroup.add(electron);
+   interactiveObjects.push(electron);
+  }
+
+  renderer.domElement.addEventListener("pointerdown",onSceneClick);
+  document.getElementById("sceneMessage").textContent=
+   "Drag to rotate · Scroll or pinch to zoom · Tap particles to identify";
+
+  animate();
+ }catch(error){
+  document.getElementById("sceneMessage").textContent=
+   "3D graphics could not start. Try a browser with WebGL support and internet access.";
+  console.error(error);
+ }
+}
+
+function animate(){
+ animationFrame=requestAnimationFrame(animate);
+
+ if(rotating && atomGroup){
+  atomGroup.rotation.y+=0.003;
+
+  atomGroup.children.forEach(child=>{
+   if(child.userData.orbit!==undefined){
+    child.userData.angle+=0.025;
+    const a=child.userData.angle;
+    const r=2.3;
+    const orbit=child.userData.orbit;
+    child.position.set(
+     Math.cos(a)*r,
+     Math.sin(a)*r*Math.sin(orbit*Math.PI/3),
+     Math.sin(a)*r*Math.cos(orbit*Math.PI/3)
+    );
+   }
+  });
+ }
+
+ if(controls)controls.update();
+ if(renderer && scene && camera)renderer.render(scene,camera);
+}
+
+function onSceneClick(event){
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+
+ const hits=raycaster.intersectObjects(interactiveObjects);
+ if(hits.length){
+  const info=hits[0].object.userData;
+  document.getElementById("particleTitle").textContent=info.title;
+  document.getElementById("particleInfo").textContent=info.info;
+  speak(info.title+". "+info.info);
+  earnXP(1);
+ }
+}
+
+window.resetCamera=function(){
+ if(camera && controls){
+  camera.position.set(0,2,8);
+  controls.target.set(0,0,0);
+  controls.update();
+ }
+};
+
+window.toggleRotation=function(){
+ rotating=!rotating;
+};
+
+window.resizeScene=function(){
+ if(!renderer || !camera)return;
+ const c=document.getElementById("scene");
+ camera.aspect=c.clientWidth/c.clientHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(c.clientWidth,c.clientHeight);
+};
+
+window.addEventListener("resize",resizeScene);
+
+/* -------------------------------
+   START APPLICATION
+-------------------------------- */
+
+renderPlatforms();
+renderMissions();
+updateDashboard();
+init3D();
+
+document.getElementById("nameInput").value=data.name;
+
+document.getElementById("teacherInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")askTeacher();
+});
+
+// Award the platform exploration mission when a platform is visited.
+const originalOpenPlatform=openPlatform;
+</script>
+</body>
+</html>
